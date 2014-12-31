@@ -33,6 +33,7 @@ Consider the case of the Event included in a Registration response. Instead of t
   "event": {
     "id": "derp",
     "name": "Kitties Killing Kones",
+    "chair": "You know who",
     "date": "2014-12-31T17:06:00-05:00",
     // lots of other fields, because Event has a lot of other fields
   }
