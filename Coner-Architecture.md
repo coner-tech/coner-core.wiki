@@ -53,4 +53,14 @@ We would prefer to do this:
 
 ### dropwizard-app
 
-TODO
+This is overview of the important packages in Coner. This is not intended to be an exhaustive list.
+
+- `org.coner` - The `ConerDropwizardApplication` and `ConerDropwizardConfiguration` classes live here. They bootstrap the app, and should not be made to do much else.
+    - `.boundary` - Boundary classes which convert entity classes as they cross layer boundaries
+    - `.core` - The `ConerCoreService` class lives here. Everything important that this application does is implemented at a high level in therethere.
+        - `.domain` - Domain entity classes used by the `ConerCoreService`
+        - `.gateway` - Gateway classes used by the `ConerCoreService`, which abstract away the implementation details of data persistence
+    - `.hibernate` - We're using [Hibernate ORM](http://hibernate.org/orm/) for persistence
+        - `.dao` - [Dropwizard Hibernate Data Access Objects](http://dropwizard.io/manual/hibernate.html#data-access-objects)
+        - `.entity` - Hibernate entities
+    - `.resource` - [Dropwizard Jersey Resources](http://dropwizard.io/manual/core.html#resources)
