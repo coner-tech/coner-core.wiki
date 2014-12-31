@@ -1,1 +1,1 @@
-Welcome to the coner wiki!
+Welcome to the Coner wiki!
