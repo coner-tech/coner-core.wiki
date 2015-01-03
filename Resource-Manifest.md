@@ -167,6 +167,10 @@ The Category represents a category available for competition.
 - name
 - handicap factor
 - set of categories
+- grouping - indicates whether results in the category are grouped across classes (e.g. novice) vs not grouped (e.g. almost everything else)
+- result time type - handicap or raw time
+
+
 
 ## Set of Categories
 
