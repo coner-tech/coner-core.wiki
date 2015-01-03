@@ -19,3 +19,13 @@
   - `GET` - get a run
   - `PUT` - update a run
   - `DELETE` - delete a run
+- `/events/{eventId}/results`
+  - `GET` - get a results summary
+- `/events/{eventId}/results/class`
+  - `GET` - get class results
+- `/events/{eventId}/results/handicap`
+  - `GET` - get results by handicap time
+- `/events/{eventId}/results/raw`
+  - `GET` - get results by raw time
+- `/events/{eventId}/results/registration/{registrationId}`
+  - `GET` - get results for a registration
