@@ -1,14 +1,21 @@
 - `/events`
-  - `GET` - get all events in the system
+  - `GET` - get all events
   - `POST` - add an event
 - `/events/{eventId}`
   - `GET` - get an event
   - `PUT` - update an event
   - `DELETE` - delete an event
 - `/events/{eventId}/registrations`
-  - `GET` - get the registrations for an event
+  - `GET` - get all registrations for an event
   - `POST` - add a registration for an event
 - `/events/{eventId}/registrations/{registrationId}`
   - `GET` - get a registration
   - `PUT` - update a registration
   - `DELETE` delete a registration
+- `/events/{eventId}/runs`
+  - `GET` - get all runs for an event
+  - `POST` - add a run for an event
+- `/events/{eventId}/runs/{runId}`
+  - `GET` - get a run
+  - `PUT` - update a run
+  - `DELETE` - delete a run
