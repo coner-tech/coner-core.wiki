@@ -1,1 +1,14 @@
-This page will contain a manifest of resources in the project in the below style.
+- `/events`
+  - `GET` - get all events in the system
+  - `POST` - add an event
+- `/events/{eventId}`
+  - `GET` - get an event
+  - `PUT` - update an event
+  - `DELETE` - delete an event
+- `/events/{eventId}/registrations`
+  - `GET` - get the registrations for an event
+  - `POST` - add a registration for an event
+- `/events/{eventId}/registrations/{registrationId}`
+  - `GET` - get a registration
+  - `PUT` - update a registration
+  - `DELETE` delete a registration
