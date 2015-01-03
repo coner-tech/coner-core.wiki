@@ -1,4 +1,4 @@
-This page enumerates all of the resources and entities. It is intended to spark discussion during the planning phase. It is not intended to be a full API spec. This document should be retired when it becomes possible to generate an API spec from the code.
+This page enumerates all of the resources and entities. It is intended to spark discussion during the planning phase. It is not intended to be a full API spec. This article should be retired when it becomes possible to generate an API spec from the code.
 
 # Resources
 
