@@ -1,3 +1,5 @@
+This page enumerates all of the resources and entities. It is intended to spark discussion during the planning phase. It is not intended to be a full API spec. This document should be retired when it becomes possible to generate an API spec from the code.
+
 # Resources
 
 - `/events`
@@ -169,8 +171,6 @@ The Category represents a category available for competition.
 - set of categories
 - grouping - indicates whether results in the category are grouped across classes (e.g. novice) vs not grouped (e.g. almost everything else)
 - result time type - handicap or raw time
-
-
 
 ## Set of Categories
 
