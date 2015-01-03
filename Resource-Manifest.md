@@ -1,3 +1,5 @@
+# Resources
+
 - `/events`
   - `GET` - get all events
   - `POST` - add an event
@@ -43,6 +45,9 @@
   - `GET` - get a set of classes
   - `PUT` - update a set of classes
   - `DELETE` - delete a set of classes
+- `/classes/sets/{setId}/{classId}`
+  - `POST` - add a class to a set
+  - `DELETE` - delete a class from a set
 - `/categories`
   - `GET` - get all categories
   - `POST` - add a category
@@ -57,3 +62,118 @@
   - `GET` - get a set of categories
   - `PUT` - update a set of categories
   - `DELETE` - delete a set of categories
+- `/cateogires/sets/{setId}/{categoryId}`
+  - `POST` - add a category to a set
+  - `DELETE` - remove a category from a set
+
+# Entities
+
+## Event
+
+The Event represents a particular autocross event.
+
+### Properties
+
+- id
+- name
+- date
+- set of classes
+- set of categories
+
+## Registration
+
+The Registration represents a driver who has registered for an autocross event.
+
+### Properties
+
+- id
+- event
+- first name
+- last name
+- car
+- registered
+- paid
+- class
+- category
+- number
+
+## Run
+
+The Run represents a run by a registered driver at an autocross event
+
+### Properties
+
+- id
+- event
+- registration
+- sequence
+- timestamp
+- raw time
+- handicap time
+- cones
+- penalty
+
+## Result
+
+The Result represents a class, handicap, or raw result for a registered driver at an autocross event.
+
+### Properties
+
+- position
+- event
+- registration
+- raw time
+- handicap time
+- cones
+- penalty
+
+Although the Result entity is nearly identical to the Run entity, I think it makes sense to separate them. In case we ever want to support two-day events or cummulative timing, this separation will come in handy.
+
+## Class
+
+The Class represents a class available for competition.
+
+The name of this entity doesn't lend itself to modeling in Java. Here are a few ideas:
+
+- Clazz
+- CompetitionClass
+
+If you have any ideas, please share.
+
+### Properties
+
+- id
+- name
+- handicap factor
+- set of classes
+
+## Set of Classes
+
+The Set of Classes is a collection of Class entities available for registration at a particular event.
+
+I came up with this concept while thinking about the relationship of autocross seasons, events, and classes. Classes are typically fixed for a season, but in my experience, it's been necessary to modify them mid-season for various reasons. It should be possible to modify class properties mid-season without influencing past events. In such case, a user could create a new Set of Classes and then modify the class needing changed.
+
+- id
+- name
+- classes
+
+## Category
+
+The Category represents a category available for competition.
+
+### Properties
+
+- id
+- name
+- handicap factor
+- set of categories
+
+## Set of Categories
+
+The Set of Categories is a collection of Category entities available for registration at a particular event.
+
+It follows the same pattern as Set of Classes.
+
+- id
+- name
+- categories
