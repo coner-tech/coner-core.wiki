@@ -1,0 +1,1 @@
+This page will contain a manifest of resources in the project in the below style.
