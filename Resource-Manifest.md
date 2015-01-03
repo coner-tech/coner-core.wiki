@@ -43,3 +43,17 @@
   - `GET` - get a set of classes
   - `PUT` - update a set of classes
   - `DELETE` - delete a set of classes
+- `/categories`
+  - `GET` - get all categories
+  - `POST` - add a category
+- `/categories/{categoryId}`
+  - `GET` - get a category
+  - `PUT` - update a category
+  - `DELETE` - delete a category
+- `/categories/sets`
+  - `GET` - get all sets of categories
+  - `POST` - add a set of categories
+- `/categories/sets/{setId}`
+  - `GET` - get a set of categories
+  - `PUT` - update a set of categories
+  - `DELETE` - delete a set of categories
