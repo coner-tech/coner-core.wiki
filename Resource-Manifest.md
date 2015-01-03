@@ -29,3 +29,17 @@
   - `GET` - get results by raw time
 - `/events/{eventId}/results/registration/{registrationId}`
   - `GET` - get results for a registration
+- `/classes`
+  - `GET` - get all classes
+  - `POST` - add a class
+- `/classes/{classId}`
+  - `GET` - get a class
+  - `PUT` - update a class
+  - `DELETE` - delete a class
+- `/classes/sets`
+  - `GET` - get all sets of classes
+  - `POST` - add a set of classes
+- `/classes/sets/{setId}`
+  - `GET` - get a set of classes
+  - `PUT` - update a set of classes
+  - `DELETE` - delete a set of classes
