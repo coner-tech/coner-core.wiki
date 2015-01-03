@@ -67,6 +67,25 @@ This page enumerates all of the resources and entities. It is intended to spark 
 - `/cateogires/sets/{setId}/{categoryId}`
   - `POST` - add a category to a set
   - `DELETE` - remove a category from a set
+- `/auth/login`
+  - `POST` - log in with credentials
+- `/auth/logout`
+  - `POST` - log out
+- `/sessions`
+  - We'll need to restrict this and some of its descendant resources to authenticated users only
+  - `GET` - get all sessions
+- `/sessions/me`
+  - `GET` - get the current session
+- `/sessions/me/authorizations`
+  - `GET` - get the authorizations for the current sessions
+- `/sessions/{sessionId}`
+  - `GET` - get a session
+  - `DELETE` - kill a session
+- `/sessions/{sessionId}/authorizations`
+  - Authorizations grant sessions to perform secured operations. For example, while setting up an event, staff would use this resource to authorize the session of a tablet given to the starter to grant its session permission to create Run entities with a sequence but not a time (staging the car). This reduces the need for passwords. I think it would be good to have a mechanism for restricting authorizations to a particular event as well.
+  - `GET` - get authorizations for a session
+  - `POST` - add authorization for a session
+  - `DELETE` - remove authorization for a session
 
 # Entities
 
