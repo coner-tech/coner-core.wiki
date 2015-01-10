@@ -176,9 +176,7 @@ I came up with this concept while thinking about the relationship of autocross s
 
 ## Competition Group
 
-A Competition Group represents a competition group available for competition.
-
-TODO: rewrite this description because it makes no sense after the category -> competition group rename
+A Competition Group is an abstraction around the SCCA category, such as Open, Novice, Street Touring, Modified, etc.
 
 ### Properties
 
