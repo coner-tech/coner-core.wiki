@@ -25,48 +25,48 @@ This page enumerates all of the resources and entities. It is intended to spark 
     - `DELETE` - delete a run
 - `/events/{eventId}/results`
     - `GET` - get a results summary
-- `/events/{eventId}/results/class`
-    - `GET` - get class results
+- `/events/{eventId}/results/grouped`
+    - `GET` - get results group by competition and handicap group
 - `/events/{eventId}/results/handicap`
-    - `GET` - get results by handicap time
+    - `GET` - get all results sorted by handicap time
 - `/events/{eventId}/results/raw`
-    - `GET` - get results by raw time
+    - `GET` - get all results sorted by raw time
 - `/events/{eventId}/results/registration/{registrationId}`
-    - `GET` - get results for a registration
-- `/classes`
-    - `GET` - get all classes
-    - `POST` - add a class
-- `/classes/{classId}`
-    - `GET` - get a class
-    - `PUT` - update a class
-    - `DELETE` - delete a class
-- `/classes/sets`
-    - `GET` - get all sets of classes
-    - `POST` - add a set of classes
-- `/classes/sets/{setId}`
-    - `GET` - get a set of classes
-    - `PUT` - update a set of classes
-    - `DELETE` - delete a set of classes
-- `/classes/sets/{setId}/{classId}`
-    - `POST` - add a class to a set
-    - `DELETE` - delete a class from a set
-- `/categories`
-    - `GET` - get all categories
-    - `POST` - add a category
-- `/categories/{categoryId}`
-    - `GET` - get a category
-    - `PUT` - update a category
-    - `DELETE` - delete a category
-- `/categories/sets`
-    - `GET` - get all sets of categories
-    - `POST` - add a set of categories
-- `/categories/sets/{setId}`
-    - `GET` - get a set of categories
-    - `PUT` - update a set of categories
-    - `DELETE` - delete a set of categories
-- `/cateogires/sets/{setId}/{categoryId}`
-    - `POST` - add a category to a set
-    - `DELETE` - remove a category from a set
+    - `GET` - get result for a registration
+- `/handicapGroups`
+    - `GET` - get all handicap groups
+    - `POST` - add a handicap group
+- `/handicapGroups/{handicapGroupId}`
+    - `GET` - get a handicap group
+    - `PUT` - update a handicap group
+    - `DELETE` - delete a handicap group
+- `/handicapGroups/sets`
+    - `GET` - get all sets of handicap groups
+    - `POST` - add a set of handicap groups
+- `/handicapGroups/sets/{setId}`
+    - `GET` - get a set of handicap groups
+    - `PUT` - update a set of handicap groups
+    - `DELETE` - delete a set of handicap groups
+- `/handicapGroups/sets/{setId}/{handicapGroupId}`
+    - `POST` - add a handicap group to a set
+    - `DELETE` - delete a handicap group from a set
+- `/competitionGroups`
+    - `GET` - get all competition groups
+    - `POST` - add a competition group
+- `/competitionGroups/{competitionGroupId}`
+    - `GET` - get a competition group
+    - `PUT` - update a competition group
+    - `DELETE` - delete a competition group
+- `/competitionGroups/sets`
+    - `GET` - get all sets of competition groups
+    - `POST` - add a set of competition groups
+- `/competitionGroups/sets/{setId}`
+    - `GET` - get a set of competition groups
+    - `PUT` - update a set of competition groups
+    - `DELETE` - delete a set of competition groups
+- `/competitionGroups/sets/{setId}/{competitionGroupId}`
+    - `POST` - add a competition group to a set
+    - `DELETE` - remove a competition group from a set
 - `/auth/login`
     - `POST` - log in with credentials
 - `/auth/logout`
@@ -74,7 +74,7 @@ This page enumerates all of the resources and entities. It is intended to spark 
 - `/sessions`
     - We'll need to restrict this and some of its descendant resources to authenticated users only
     - `GET` - get all sessions
-- `/sessions/me`
+- `/sessions/~`
     - `GET` - get the current session
 - `/sessions/me/authorizations`
     - `GET` - get the authorizations for the current sessions
@@ -98,8 +98,8 @@ The Event represents a particular autocross event.
 - id
 - name
 - date
-- set of classes
-- set of categories
+- set of handicap groups
+- set of competition groups
 
 ## Registration
 
@@ -114,8 +114,8 @@ The Registration represents a driver who has registered for an autocross event.
 - car
 - registered
 - paid
-- class
-- category
+- handicap group
+- competition group
 - number
 
 ## Run
@@ -150,53 +150,48 @@ The Result represents a class, handicap, or raw result for a registered driver a
 
 Although the Result entity is nearly identical to the Run entity, I think it makes sense to separate them. In case we ever want to support two-day events or cummulative timing, this separation will come in handy.
 
-## Class
+## Handicap Group
 
-The Class represents a class available for competition.
-
-The name of this entity doesn't lend itself to modeling in Java. Here are a few ideas:
-
-- Clazz
-- CompetitionClass
-
-If you have any ideas, please share.
+A Handicap Group is has a handicap factor, which is applied to the handicap results for each registration in order to compute the handicap time. Handicap Group is an abstraction that aims to accommodate SCCA and NASA style classing.
 
 ### Properties
 
 - id
 - name
 - handicap factor
-- set of classes
 
-## Set of Classes
+## Set of Handicap Groups
 
-The Set of Classes is a collection of Class entities available for registration at a particular event.
+The Set of Handicap Groups is a collection of Handicap Group entities available for registration at a particular event.
 
-I came up with this concept while thinking about the relationship of autocross seasons, events, and classes. Classes are typically fixed for a season, but in my experience, it's been necessary to modify them mid-season for various reasons. It should be possible to modify class properties mid-season without influencing past events. In such case, a user could create a new Set of Classes and then modify the class needing changed.
+I came up with this concept while thinking about the relationship of autocross seasons, events, and handicap groups (classes). Handicaps are typically fixed for a season, but in my experience, it's been necessary to modify them mid-season for various reasons. It should be possible to modify the handicap factor mid-season without influencing the results of past events. In such case, a user could create a new Set of Handicap Groups and then modify the class needing changed.
 
 - id
 - name
 - classes
 
-## Category
+## Competition Group
 
-The Category represents a category available for competition.
+A Competition Group represents a competition group available for competition.
+
+TODO: rewrite this description because it makes no sense after the category -> competition group rename
 
 ### Properties
 
 - id
 - name
 - handicap factor
-- set of categories
-- grouping - indicates whether results in the category are grouped across classes (e.g. novice) vs not grouped (e.g. almost everything else)
+- grouping - indicates whether results in the competition group are grouped across classes (e.g. novice, pro) vs not grouped (e.g. open classes)
 - result time type - handicap or raw time
 
-## Set of Categories
+## Set of Competition Groups
 
-The Set of Categories is a collection of Category entities available for registration at a particular event.
+The Set of Competition Groups is a collection of competition group entities available for registration at a particular event.
 
-It follows the same pattern as Set of Classes.
+It follows the same pattern as Set of Handicap Group.
+
+### Properties
 
 - id
 - name
-- categories
+- competition groups
