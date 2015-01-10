@@ -144,11 +144,15 @@ The Result represents a class, handicap, or raw result for a registered driver a
 - event
 - registration
 - raw time
+- adjusted raw time
 - handicap time
+- adjusted handicap time
 - cones
 - penalty
 
-Although the Result entity is nearly identical to the Run entity, I think it makes sense to separate them. In case we ever want to support two-day events or cummulative timing, this separation will come in handy.
+Although the Result entity is nearly identical to the Run entity, I think it makes sense to separate them. In case we ever want to support two-day events or cumulative timing, this separation will come in handy.
+
+Adjusted raw and handicap times include any timing penalties due to cones. In case it isn't possible to resolve a time for the result, the adjusted time will be assigned [Integer.MAX_VALUE](http://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#MAX_VALUE), such as in the case of a Did Not Finish, Re-Run, or Disqualified.
 
 ## Handicap Group
 
