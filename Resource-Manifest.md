@@ -12,6 +12,8 @@ This page enumerates all of the resources and entities. It is intended to spark 
 - `/events/{eventId}/registrations`
     - `GET` - get all registrations for an event
     - `POST` - add a registration for an event
+- `/events/{eventId}/registrations/batch`
+    - `POST` - add a batch of registrations for an event
 - `/events/{eventId}/registrations/{registrationId}`
     - `GET` - get a registration
     - `PUT` - update a registration
@@ -23,6 +25,8 @@ This page enumerates all of the resources and entities. It is intended to spark 
     - `GET` - get a run
     - `PUT` - update a run
     - `DELETE` - delete a run
+- `/events/current/runs/times`
+    - `POST` - attach a time to the first run in sequence without a time at the running event
 - `/events/{eventId}/results`
     - `GET` - get a results summary
 - `/events/{eventId}/results/grouped`
@@ -100,6 +104,8 @@ The Event represents a particular autocross event.
 - date
 - set of handicap groups
 - set of competition groups
+- max run count per registration
+- running
 
 ## Registration
 
@@ -112,7 +118,7 @@ The Registration represents a driver who has registered for an autocross event.
 - first name
 - last name
 - car
-- registered
+- participating
 - paid
 - handicap group
 - competition group
@@ -120,7 +126,7 @@ The Registration represents a driver who has registered for an autocross event.
 
 ## Run
 
-The Run represents a run by a registered driver at an autocross event
+The Run represents a run by a participating registered driver at an autocross event
 
 ### Properties
 
@@ -133,6 +139,8 @@ The Run represents a run by a registered driver at an autocross event
 - handicap time
 - cones
 - penalty
+- rerun
+- competition run
 
 ## Result
 
@@ -154,9 +162,11 @@ Although the Result entity is nearly identical to the Run entity, I think it mak
 
 Adjusted raw and handicap times include any timing penalties due to cones. In case it isn't possible to resolve a time for the result, the adjusted time will be assigned [Integer.MAX_VALUE](http://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#MAX_VALUE), such as in the case of a Did Not Finish, Re-Run, or Disqualified.
 
+Intentionally missing is an `id` property. I expect all Result entities will be generated on each request, so they will not have any unique id.
+
 ## Handicap Group
 
-A Handicap Group is has a handicap factor, which is applied to the handicap results for each registration in order to compute the handicap time. Handicap Group is an abstraction that aims to accommodate SCCA and NASA style classing.
+A Handicap Group has a handicap factor, which is applied to the handicap results for each registration in order to compute the handicap time. Handicap Group is an abstraction that aims to accommodate SCCA and NASA style classing.
 
 ### Properties
 
